@@ -49,10 +49,13 @@
             <tr *ngFor="let member of filteredFacultyMembers">
               <td class="member-name">{{ member.name }}</td>
               <td class="member-name">{{ member.fname }}</td>
-              <td class="member-name">{{ member.title }}</td>
+              <td class="member-name">{{ member.facultytitle }}</td>
               <td><span class="badge">{{ member.department }}</span></td>
               <td>
-                <a class="action-link" [routerLink]="['/faculty', member.id]">View Publications ({{ member.publications.length }})</a>
+                <a class="action-link"
+                   [routerLink]="['/faculty', member.id]">
+                  View Publications ({{ member.publications?.length ?? 0 }})
+                </a>
               </td>
             </tr>
           </tbody>

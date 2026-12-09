@@ -4,10 +4,10 @@
     "\\src",
     "\\src\\app",
     "\\src\\app\\pages",
-    "\\src\\app\\pages\\faculty-detail",
     "\\src\\app\\pages\\faculty-list",
+    "\\src\\app\\pages\\other",
     "\\src\\app\\services"
   ],
-  "SelectedNode": "\\src\\app\\app.html",
+  "SelectedNode": "\\src\\app\\pages\\other\\other.html",
   "PreviewInSolutionExplorer": false
 }

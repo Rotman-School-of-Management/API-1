@@ -1,7 +1,10 @@
-<!-- Any global layout like a navbar or header can stay here -->
+<div class="layout">
+  <nav class="sidebar">
+    <a routerLink="/faculty-list" routerLinkActive="active">Faculty List</a>
+    <a routerLink="/other" routerLinkActive="active">Events & News</a>
+  </nav>
 
-
-<!-- This is where Angular will inject FacultyListComponent or FacultyDetailComponent -->
-<router-outlet></router-outlet>
-
-<!-- Any global layout like a footer can stay here -->
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

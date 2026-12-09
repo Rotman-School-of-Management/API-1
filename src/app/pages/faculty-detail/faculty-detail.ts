@@ -13,6 +13,7 @@ import { FacultyService } from '../../services/faculty';
 })
 export class FacultyDetail implements OnInit {
   facultyMember: any = null;
+  publicationTitleFilter = '';
   loading = true;
   errorMessage = '';
   private cdr = inject(ChangeDetectorRef);
@@ -42,5 +43,21 @@ export class FacultyDetail implements OnInit {
       this.loading = false;
       this.errorMessage = 'Unable to load this faculty member.';
     });
+  }
+
+  get filteredPublications(): any[] {
+    const filter = this.publicationTitleFilter.trim().toLowerCase();
+    const publications = this.facultyMember?.publications ?? [];
+
+    if (!filter) {
+      return publications;
+    }
+
+    return publications.filter((publication: any) =>
+      String(publication.title ?? '').toLowerCase().includes(filter));
+  }
+
+  updatePublicationTitleFilter(event: Event): void {
+    this.publicationTitleFilter = (event.target as HTMLInputElement).value;
   }
 }

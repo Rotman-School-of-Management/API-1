@@ -1,48 +1,148 @@
+/* Base Newspaper Container */
+.directory-container {
+  font-family: 'Merriweather', 'Georgia', 'Times New Roman', Times, serif;
+  font-size: 14px; /* Standard broadsheet body size (approx. 10.5pt) */
+  line-height: 1.45;
+  color: #111111;
+  background-color: #fcfbf9; /* Subtle newsprint off-white */
+  padding: 24px;
+}
+
+/* Broadsheet Masthead / Section Headline */
+.directory-title {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 28px; /* 21pt editorial headline */
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #000000;
+  margin: 0 0 18px 0;
+  padding-bottom: 10px;
+  border-bottom: 3px double #111111; /* Classic newspaper double-rule */
+}
+
+/* Layout Grid */
 .directory-layout {
   display: flex;
   gap: 24px;
   align-items: flex-start;
 }
 
+/* Left Sidebar (Utility / Index Style) */
 .sidebar {
-  width: 260px;
-  flex-shrink: 0; /* Prevents the sidebar from getting squished by the table */
-  background-color: #f9f9f9;
-  padding: 16px;
-  border-radius: 8px;
+  width: 240px;
+  flex-shrink: 0;
+  border-right: 1px solid #cccccc; /* Column rule */
+  padding-right: 20px;
 }
 
 .filter-group {
-  display: flex;
-  flex-direction: column;
   margin-bottom: 16px;
 }
+
+  /* Newspaper Kicker / Utility Labels */
+  .filter-group label {
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px; /* 8.25pt compact utility label */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #333333;
+    margin-bottom: 6px;
+  }
 
   .filter-group input,
   .filter-group select {
     width: 100%;
-    padding: 0.5rem;
     box-sizing: border-box;
+    font-family: 'Merriweather', 'Georgia', serif;
+    font-size: 13px;
+    color: #111111;
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    border-radius: 0; /* Sharp editorial corners */
+    padding: 6px 8px;
   }
 
+/* Table Area */
 .table-wrapper {
-  flex: 1; /* Allows the table area to take up the remaining space */
+  flex: 1;
   overflow-x: auto;
 }
 
 .faculty-table {
   width: 100%;
   border-collapse: collapse;
+  text-align: left;
+  border-top: 2px solid #111111;
+  border-bottom: 2px solid #111111;
 }
 
-/* Stack vertically on smaller screens */
-@media (max-width: 768px) {
-  .directory-layout {
-    flex-direction: column;
+  /* Table Headers (Sans-serif editorial kickers) */
+  .faculty-table thead th {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px; /* 8.25pt uppercase header */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #111111;
+    background-color: #f2f0ec;
+    padding: 9px 10px;
+    border-bottom: 1.5px solid #111111;
   }
 
-  .sidebar {
-    width: 100%;
-    box-sizing: border-box;
+  /* Table Rows & Cells */
+  .faculty-table tbody tr {
+    border-bottom: 1px solid #d8d5ce; /* Thin hairline rules */
   }
+
+    .faculty-table tbody tr:hover {
+      background-color: #f5f3ee;
+    }
+
+  .faculty-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+    font-size: 13.5px; /* Compact 10pt print density */
+    line-height: 1.35;
+  }
+
+/* Specific Column Styling */
+.member-name.last-name {
+  font-weight: 700;
+  color: #000000;
 }
+
+.member-title {
+  font-style: italic; /* Traditional editorial styling for titles/roles */
+  color: #2b2b2b;
+}
+
+/* Division Tag (Newspaper Section Kicker) */
+.badge {
+  display: inline-block;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #222222;
+  background-color: transparent;
+  border: 1px solid #888888;
+  padding: 2px 6px;
+}
+
+/* Action Link */
+.action-link {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+  .action-link:hover {
+    color: #8b0000; /* Classic editorial dark crimson accent */
+  }

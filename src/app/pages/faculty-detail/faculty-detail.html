@@ -1,15 +1,23 @@
 
-<div class="profile-container">
-  <a routerLink="/" class="back-link">⬅ Back to Directory</a>
 
-  <p *ngIf="loading" class="status-message loading">Loading faculty member...</p>
-  <p *ngIf="errorMessage" style="color: #b00020;">{{ errorMessage }}</p>
+<a routerLink="/" class="back-link">⬅ Back to Directory</a>
+
+<p *ngIf="loading" class="status-message loading">Loading faculty member...</p>
+<p *ngIf="errorMessage" style="color: #b00020;">{{ errorMessage }}</p>
+
+
+
+<div class="directory-layout">
 
   <!-- Left Sidebar -->
   <aside class="sidebar">
     <div class="filter-group">
-      <label for="search-input">Search Faculty</label>
-  
+      <label for="publication-title-input">Filter by publication title</label>
+      <input id="publication-title-input"
+             type="search"
+             placeholder="Search publication titles"
+             [value]="publicationTitleFilter"
+             (input)="updatePublicationTitleFilter($event)" />
     </div>
   </aside>
 
@@ -27,10 +35,10 @@
 
       <section class="publications-section">
         <h3>Publications</h3>
-        <div *ngIf="facultyMember.publications.length === 0" class="empty-state">No publications found for this faculty member.</div>
+        <div *ngIf="filteredPublications.length === 0" class="empty-state">No publications match this title filter.</div>
 
-        <ul *ngIf="facultyMember.publications.length > 0" class="publication-list">
-          <li *ngFor="let pub of facultyMember.publications" class="publication-item">
+        <ul *ngIf="filteredPublications.length > 0" class="publication-list">
+          <li *ngFor="let pub of filteredPublications" class="publication-item">
             <span class="pub-title">{{ pub.title }}</span>
             <span class="pub-year">— Published in {{ pub.year }}</span>
           </li>
