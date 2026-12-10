@@ -1,4 +1,4 @@
-<h2>Events &amp; News</h2>
+<h2>Events &amp; News1</h2>
 
 <div class="filters">
   <input #q type="text" placeholder="Search..." (input)="onSearch(q.value)" />
@@ -10,6 +10,10 @@
     }
   </select>
 </div>
+
+@if (errorMsg) {
+  <p class="error">{{ errorMsg }}</p>
+}
 
 @if (!loading) {
   <p class="result-count">
@@ -40,28 +44,80 @@
           }
         </div>
 
-        <div class="event-body">
-          <div class="meta">
-            @if (item.category) { <span class="cat">{{ item.category }}</span> }
-            @if (item.date) { <span class="full-date">{{ item.date | date:'EEEE, MMMM d, y' }}</span> }
+        @if (editingKey === item.key) {
+
+          <!-- EDIT MODE -->
+          <div class="event-body edit-form">
+            <label>Title
+              <input type="text" [(ngModel)]="editModel.title" />
+            </label>
+
+            <label>Subtitle
+              <input type="text" [(ngModel)]="editModel.subtitle" />
+            </label>
+
+            <label>Date
+              <input type="datetime-local" [(ngModel)]="editModel.date" />
+            </label>
+
+            <label>Category
+              <input type="text" [(ngModel)]="editModel.category" list="category-options" />
+              <datalist id="category-options">
+                @for (cat of categories; track cat) {
+                  <option [value]="cat"></option>
+                }
+              </datalist>
+            </label>
+
+            <label>Content
+              <textarea rows="8" [(ngModel)]="editModel.contentRaw"></textarea>
+              <small>Links: [text](https://example.com)</small>
+            </label>
+
+            <label>Contact
+              <textarea rows="3" [(ngModel)]="editModel.contactRaw"></textarea>
+            </label>
+
+            <div class="actions">
+              <button type="button" class="save" (click)="saveEdit(item)" [disabled]="saving">
+                {{ saving ? 'Saving...' : 'Save' }}
+              </button>
+              <button type="button" (click)="cancelEdit()" [disabled]="saving">Cancel</button>
+            </div>
           </div>
 
-          <h3 class="event-title">{{ item.title }}</h3>
-          @if (item.subtitle) { <p class="subtitle">{{ item.subtitle }}</p> }
+        } @else {
 
-          @if (item.content) {
-            <div class="content" [class.clamped]="!isExpanded(item.key)" [innerHTML]="item.content"></div>
-            @if (item.contentText.length > 350) {
-              <button type="button" class="more" (click)="toggle(item.key)">
-                {{ isExpanded(item.key) ? 'Show less ▴' : 'Read more ▾' }}
-              </button>
+          <!-- VIEW MODE -->
+          <div class="event-body">
+            <div class="meta">
+              @if (item.category) { <span class="cat">{{ item.category }}</span> }
+              @if (item.date) { <span class="full-date">{{ item.date | date:'EEEE, MMMM d, y' }}</span> }
+            </div>
+
+            <h3 class="event-title">{{ item.title }}</h3>
+            @if (item.subtitle) { <p class="subtitle">{{ item.subtitle }}</p> }
+
+            @if (item.content) {
+              <div class="content" [class.clamped]="!isExpanded(item.key)" [innerHTML]="item.content"></div>
+              @if (item.contentText.length > 350) {
+                <button type="button" class="more" (click)="toggle(item.key)">
+                  {{ isExpanded(item.key) ? 'Show less ▴' : 'Read more ▾' }}
+                </button>
+              }
             }
-          }
 
-          @if (item.contact) {
-            <div class="contact" [innerHTML]="item.contact"></div>
-          }
-        </div>
+            @if (item.contact) {
+              <div class="contact" [innerHTML]="item.contact"></div>
+            }
+
+            <div class="actions">
+              <button type="button" class="edit" (click)="startEdit(item)">Edit</button>
+              <button type="button" class="remove" (click)="remove(item)">Remove</button>
+            </div>
+          </div>
+
+        }
 
       </li>
     }

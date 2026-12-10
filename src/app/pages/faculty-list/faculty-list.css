@@ -1,73 +1,105 @@
-/* Base Newspaper Container */
+
+/* =========================================
+   FACULTY MANAGER - PINK THEME
+========================================= */
+
+:host {
+  --primary-pink: #E75480;
+  --dark-pink: #C2185B;
+  --light-pink: #FCE4EC;
+  --soft-pink: #FFF5F8;
+  --border-pink: #F3C4D3;
+  --text-dark: #444;
+  --text-muted: #777;
+  --white: #fff;
+}
+
+/* Main Container */
 .directory-container {
-  font-family: 'Merriweather', 'Georgia', 'Times New Roman', Times, serif;
-  font-size: 14px; /* Standard broadsheet body size (approx. 10.5pt) */
-  line-height: 1.45;
-  color: #111111;
-  background-color: #fcfbf9; /* Subtle newsprint off-white */
-  padding: 24px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-dark);
+  background-color: var(--white);
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(194, 24, 91, 0.10);
 }
 
-/* Broadsheet Masthead / Section Headline */
+/* Page Heading */
 .directory-title {
-  font-family: 'Playfair Display', 'Georgia', serif;
-  font-size: 28px; /* 21pt editorial headline */
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: #000000;
-  margin: 0 0 18px 0;
-  padding-bottom: 10px;
-  border-bottom: 3px double #111111; /* Classic newspaper double-rule */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark-pink);
+  margin: 0 0 22px 0;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--light-pink);
 }
 
-/* Layout Grid */
+/* =========================================
+   LAYOUT
+========================================= */
+
 .directory-layout {
   display: flex;
   gap: 24px;
   align-items: flex-start;
 }
 
-/* Left Sidebar (Utility / Index Style) */
+/* Sidebar */
 .sidebar {
   width: 240px;
   flex-shrink: 0;
-  border-right: 1px solid #cccccc; /* Column rule */
-  padding-right: 20px;
+  background-color: var(--soft-pink);
+  border: 1px solid var(--border-pink);
+  border-radius: 10px;
+  padding: 18px;
 }
 
+/* Filter Group */
 .filter-group {
   margin-bottom: 16px;
 }
 
-  /* Newspaper Kicker / Utility Labels */
-  .filter-group label {
-    display: block;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px; /* 8.25pt compact utility label */
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #333333;
-    margin-bottom: 6px;
-  }
+.filter-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark-pink);
+  margin-bottom: 7px;
+}
 
-  .filter-group input,
-  .filter-group select {
-    width: 100%;
-    box-sizing: border-box;
-    font-family: 'Merriweather', 'Georgia', serif;
-    font-size: 13px;
-    color: #111111;
-    background-color: #ffffff;
-    border: 1px solid #999999;
-    border-radius: 0; /* Sharp editorial corners */
-    padding: 6px 8px;
-  }
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background-color: var(--white);
+  border: 1px solid var(--border-pink);
+  border-radius: 7px;
+  padding: 9px 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
 
-/* Table Area */
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 3px rgba(231, 84, 128, 0.15);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
 .table-wrapper {
   flex: 1;
+  min-width: 0;
   overflow-x: auto;
 }
 
@@ -75,74 +107,111 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  border-top: 2px solid #111111;
-  border-bottom: 2px solid #111111;
+  background-color: var(--white);
+  border: 1px solid var(--border-pink);
+  border-radius: 8px;
 }
 
-  /* Table Headers (Sans-serif editorial kickers) */
-  .faculty-table thead th {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px; /* 8.25pt uppercase header */
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #111111;
-    background-color: #f2f0ec;
-    padding: 9px 10px;
-    border-bottom: 1.5px solid #111111;
-  }
+/* Table Header */
+.faculty-table thead th {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark-pink);
+  background-color: var(--light-pink);
+  padding: 12px 10px;
+  border: 1px solid var(--border-pink);
+}
 
-  /* Table Rows & Cells */
-  .faculty-table tbody tr {
-    border-bottom: 1px solid #d8d5ce; /* Thin hairline rules */
-  }
+/* Table Rows */
+.faculty-table tbody tr {
+  border-bottom: 1px solid var(--border-pink);
+  transition: background-color 0.2s;
+}
 
-    .faculty-table tbody tr:hover {
-      background-color: #f5f3ee;
-    }
+.faculty-table tbody tr:hover {
+  background-color: var(--soft-pink);
+}
 
-  .faculty-table td {
-    padding: 8px 10px;
-    vertical-align: middle;
-    font-size: 13.5px; /* Compact 10pt print density */
-    line-height: 1.35;
-  }
+/* Table Cells */
+.faculty-table td {
+  padding: 11px 10px;
+  vertical-align: middle;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
 
-/* Specific Column Styling */
+/* =========================================
+   FACULTY INFORMATION
+========================================= */
+
 .member-name.last-name {
   font-weight: 700;
-  color: #000000;
+  color: var(--dark-pink);
 }
 
 .member-title {
-  font-style: italic; /* Traditional editorial styling for titles/roles */
-  color: #2b2b2b;
+  font-style: normal;
+  color: var(--text-muted);
 }
 
-/* Division Tag (Newspaper Section Kicker) */
+/* Division Badge */
 .badge {
   display: inline-block;
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #222222;
-  background-color: transparent;
-  border: 1px solid #888888;
-  padding: 2px 6px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dark-pink);
+  background-color: var(--light-pink);
+  border: 1px solid var(--border-pink);
+  border-radius: 999px;
+  padding: 4px 9px;
 }
 
-/* Action Link */
+/* =========================================
+   ACTION LINKS
+========================================= */
+
 .action-link {
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: #111111;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-pink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
 }
 
-  .action-link:hover {
-    color: #8b0000; /* Classic editorial dark crimson accent */
+.action-link:hover {
+  color: var(--dark-pink);
+  text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .directory-container {
+    margin: 15px;
+    padding: 16px;
   }
+
+  .directory-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .table-wrapper {
+    width: 100%;
+  }
+
+  .directory-title {
+    font-size: 22px;
+  }
+}
