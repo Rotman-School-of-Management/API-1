@@ -22,8 +22,13 @@ builder.Services.AddControllers()
 
 var app = builder.Build();
 
-app.UseHttpsRedirection();
-app.UseCors("AllowFrontendApp");
+app.UseCors("AllowFrontendApp");   // first, so preflight is answered
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
 app.MapControllers();
 
 app.Run();

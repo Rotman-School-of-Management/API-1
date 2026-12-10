@@ -72,3 +72,4 @@ C:\Users\yangd\EventApi\obj\Debug\net10.0\refint\EventApi.dll
 C:\Users\yangd\EventApi\obj\Debug\net10.0\EventApi.pdb
 C:\Users\yangd\EventApi\obj\Debug\net10.0\EventApi.genruntimeconfig.cache
 C:\Users\yangd\EventApi\obj\Debug\net10.0\ref\EventApi.dll
+C:\Users\yangd\EventApi\obj\Debug\net10.0\EventApi.sourcelink.json
