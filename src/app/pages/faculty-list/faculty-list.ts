@@ -48,12 +48,12 @@ export class FacultyList implements OnInit {
       const matchesDivision =
         !this.selectedDivision || division === this.selectedDivision;
 
-     const matchesSearch =
-       !searchTerm ||
-       [member.fname, member.name, member.facultytitle, publicationTitles]
-         .some(value =>
-           String(value ?? '').toLowerCase().includes(searchTerm)
-    );
+      const matchesSearch =
+        !searchTerm ||
+        [member.fname, member.name, member.facultytitle, publicationTitles]
+          .some(value =>
+            String(value ?? '').toLowerCase().includes(searchTerm)
+          );
 
       return matchesDivision && matchesSearch;
     });
@@ -67,33 +67,48 @@ export class FacultyList implements OnInit {
   }
 
   // Build autocomplete suggestions
+  get autocompleteSuggestions(): string[] {
 
-get autocompleteSuggestions(): string[] {
+    const term = this.searchTerm.trim().toLowerCase();
 
-  const term = this.searchTerm.trim().toLowerCase();
+    if (!term) return [];
 
-  if (!term) return [];
+    const suggestions = this.facultyMembers.flatMap(member => [
+      member.name,
+      member.fname,
+      member.facultytitle,
 
-  const suggestions = this.facultyMembers.flatMap(member => [
-    member.name,
-    member.fname,
-    member.facultytitle,
-
-    ...(member.publications ?? []).map(
-      (publication: any) => publication.title
-    )
-  ]);
-
-  return [...new Set(
-    suggestions
-      .filter(value =>
-        String(value ?? '').toLowerCase().includes(term)
+      ...(member.publications ?? []).map(
+        (publication: any) => publication.title
       )
-      .map(value => String(value).trim())
-      .filter(Boolean)
-  )].slice(0, 8);
-}
+    ]);
 
+    return [...new Set(
+      suggestions
+        .filter(value =>
+          String(value ?? '').toLowerCase().includes(term)
+        )
+        .map(value => String(value).trim())
+        .filter(Boolean)
+    )].slice(0, 8);
+  }
+
+  // Highlight matching search text in pink
+highlightMatch(suggestion: string): string {
+
+  const term = this.searchTerm.trim();
+
+  if (!term) return suggestion;
+
+  const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const regex = new RegExp(escapedTerm, 'gi');
+
+  return suggestion.replace(
+    regex,
+    (match) => `<span class="highlight-match">${match}</span>`
+  );
+}
 
   // Search input
   updateSearchTerm(event: Event): void {

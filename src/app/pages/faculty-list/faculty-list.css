@@ -256,4 +256,11 @@
 .autocomplete-item i {
   margin-right: 8px;
 }
-
+/* Pink autocomplete keyword highlighting */
+:host ::ng-deep .autocomplete-item .highlight-match {
+  color: #E75480 !important;
+  font-weight: 800 !important;
+  background-color: #FCE4EC !important;
+  border-radius: 3px;
+  padding: 1px 3px;
+}

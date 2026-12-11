@@ -1,68 +1,89 @@
 
 <div class="directory-container">
+
   <h2 class="directory-title">Faculty Directory</h2>
 
-
-
   <div class="directory-layout">
+
     <!-- Left Sidebar -->
     <aside class="sidebar">
 
-<div class="filter-group">
-  <label for="search-input">Search Faculty</label>
+      <!-- Search Faculty -->
+      <div class="filter-group">
 
-  <div class="search-container">
+        <label for="search-input">Search Faculty</label>
 
-    <input
-      id="search-input"
-      type="search"
-      placeholder="First name, last name, or title"
-      [value]="searchTerm"
-      (input)="updateSearchTerm($event)"
-      (keydown)="onSearchKeydown($event)"
-      (focus)="showSuggestions = true"
-      (blur)="hideSuggestions()"
-      autocomplete="off"
-    />
+        <div class="search-container">
 
-    <!-- Autocomplete suggestions -->
-    <div
-      class="autocomplete-list"
-      *ngIf="showSuggestions && autocompleteSuggestions.length > 0"
-    >
+          <input
+            id="search-input"
+            type="search"
+            placeholder="First name, last name, or title"
+            [value]="searchTerm"
+            (input)="updateSearchTerm($event)"
+            (keydown)="onSearchKeydown($event)"
+            (focus)="showSuggestions = true"
+            (blur)="hideSuggestions()"
+            autocomplete="off"
+          />
 
-      <div
-        class="autocomplete-item"
-        *ngFor="let suggestion of autocompleteSuggestions; let i = index"
-        [class.active]="selectedSuggestionIndex === i"
-        (mousedown)="selectSuggestion(suggestion)"
-      >
-        <i class="bi bi-search"></i>
-        {{ suggestion }}
+          <!-- Autocomplete suggestions -->
+          <div
+            class="autocomplete-list"
+            *ngIf="showSuggestions && autocompleteSuggestions.length > 0"
+          >
+
+            <div
+              class="autocomplete-item"
+              *ngFor="let suggestion of autocompleteSuggestions; let i = index"
+              [class.active]="selectedSuggestionIndex === i"
+              (mousedown)="selectSuggestion(suggestion)"
+            >
+
+              <i class="bi bi-search"></i>
+
+              <!-- Highlight matching keyword in pink -->
+              <span [innerHTML]="highlightMatch(suggestion)"></span>
+
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
 
-    </div>
-
-  </div>
-</div>
-
+      <!-- Division Dropdown -->
       <div class="filter-group">
+
         <label for="division-select">Division</label>
+
         <select
           id="division-select"
           [value]="selectedDivision"
-          (change)="updateDivision($event)">
+          (change)="updateDivision($event)"
+        >
+
           <option value="">All divisions</option>
-          <option *ngFor="let division of divisions" [value]="division">
+
+          <option
+            *ngFor="let division of divisions"
+            [value]="division"
+          >
             {{ division }}
           </option>
+
         </select>
+
       </div>
+
     </aside>
 
     <!-- Main Table Area -->
     <div class="table-wrapper">
+
       <div class="table-wrapper">
+
         <table class="faculty-table">
 
           <thead>
@@ -74,23 +95,48 @@
               <th>Actions</th>
             </tr>
           </thead>
+
           <tbody>
+
             <tr *ngFor="let member of filteredFacultyMembers">
-              <td class="member-name">{{ member.name }}</td>
-              <td class="member-name">{{ member.fname }}</td>
-              <td class="member-name">{{ member.facultytitle }}</td>
-              <td><span class="badge">{{ member.department }}</span></td>
+
+              <td class="member-name">
+                {{ member.name }}
+              </td>
+
+              <td class="member-name">
+                {{ member.fname }}
+              </td>
+
+              <td class="member-name">
+                {{ member.facultytitle }}
+              </td>
+
               <td>
-                <a class="action-link"
-                   [routerLink]="['/faculty', member.id]">
+                <span class="badge">
+                  {{ member.department }}
+                </span>
+              </td>
+
+              <td>
+                <a
+                  class="action-link"
+                  [routerLink]="['/faculty', member.id]"
+                >
                   View Publications ({{ member.publications?.length ?? 0 }})
                 </a>
               </td>
+
             </tr>
+
           </tbody>
+
         </table>
+
       </div>
+
     </div>
+
   </div>
 
-
+</div>
